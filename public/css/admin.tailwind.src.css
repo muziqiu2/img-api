@@ -14,16 +14,7 @@
     background-image: radial-gradient(circle, #e4e4e7 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  body.app-login {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    background-color: #f7f8fa;
-    background-image: radial-gradient(circle, #e4e4e7 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
+  /* body.app-login 的样式统一在文件末尾「登录页」段落维护 */
 
   /* ============ 布局壳：侧边栏 + 顶栏 ============ */
   .app-sidebar {
@@ -325,6 +316,8 @@
   .page-link:hover { background: #f4f5f7; color: #18181b; }
   .page-item.active .page-link { background: #18181b; border-color: #18181b; color: #fff; }
   .page-item.disabled .page-link { color: #d5d9de; background: #fff; cursor: not-allowed; }
+  .pagination.pagination-sm .page-link { padding: .2rem .5rem; font-size: .78rem; }
+  .pagination.justify-content-end { justify-content: flex-end; }
 
   /* ============ 进度条 ============ */
   .progress { height: 8px; background: #e6e8eb; border-radius: 999px; overflow: hidden; }
@@ -446,28 +439,364 @@
   .app-switch input[type="checkbox"]:focus-visible + .app-switch-track { box-shadow: 0 0 0 3px rgba(37,99,235,.25); }
   .app-switch-state { font-size: .85rem; color: #52525b; min-width: 2ch; }
 
-  /* ============ 登录页 ============ */
-  .app-login-box {
-    width: 100%; max-width: 380px;
+  /* ============ 登录页（左右分栏 · 动态品牌区 + 表单区） ============ */
+  body.app-login {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    background-color: #f4f5f7;
+    background-image: radial-gradient(circle, #e2e4e8 1px, transparent 1px);
+    background-size: 24px 24px;
+    overflow-x: hidden;
+  }
+  body.app-login::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(620px 420px at 16% 18%, rgba(37, 99, 235, .07), transparent 72%),
+      radial-gradient(520px 380px at 84% 82%, rgba(124, 58, 237, .06), transparent 72%);
+    pointer-events: none;
+  }
+
+  .app-login-shell {
+    position: relative;
+    width: 100%; max-width: 940px;
+    min-height: 552px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
     background: #fff;
     border: 1px solid #e6e8eb;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(24,24,27,.04), 0 1px 3px rgba(24,24,27,.03);
-    padding: 2rem 1.75rem 1.75rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(24,24,27,.04), 0 28px 64px -32px rgba(24,24,27,.22);
+    animation: app-login-in .55s cubic-bezier(.22,1,.36,1) both;
   }
-  .app-login-brand {
-    display: flex; align-items: center; justify-content: center; gap: .6rem;
-    font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;
-    color: #18181b; margin-bottom: .3rem;
+  .app-login-panel.is-shake { animation: app-login-shake .5s cubic-bezier(.36,.07,.19,.97) both; }
+
+  /* ---- 左：品牌展示区 ---- */
+  .app-login-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex; align-items: stretch;
+    padding: 2.75rem 2.4rem;
+    background: #111114;
+    color: #fff;
   }
-  .app-login-brand i {
-    width: 34px; height: 34px;
-    border-radius: 9px;
-    background: #18181b; color: #fff;
+  .app-login-grid {
+    position: absolute; inset: -30% -30%;
+    background-image:
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    animation: app-login-grid-drift 26s linear infinite;
+    mask-image: radial-gradient(circle at 50% 45%, #000 38%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 38%, transparent 78%);
+  }
+  .app-login-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(48px);
+    opacity: .42;
+    pointer-events: none;
+  }
+  .app-login-glow-a {
+    width: 340px; height: 340px; left: -100px; top: -80px;
+    background: radial-gradient(circle, rgba(37, 99, 235, .95), transparent 70%);
+    animation: app-login-float-a 19s ease-in-out infinite;
+  }
+  .app-login-glow-b {
+    width: 280px; height: 280px; right: -90px; bottom: -90px;
+    background: radial-gradient(circle, rgba(124, 58, 237, .85), transparent 70%);
+    opacity: .32;
+    animation: app-login-float-b 23s ease-in-out infinite;
+  }
+  .app-login-hero-inner {
+    position: relative; z-index: 1;
+    width: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 100%;
+  }
+  .app-login-logo {
+    width: 46px; height: 46px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: .9rem;
+    border-radius: 13px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.16);
+    color: #fff; font-size: 1.15rem;
+    margin-bottom: 1.15rem;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
   }
-  .app-login-subtitle { text-align: center; color: #52525b; font-size: .9rem; margin-bottom: 1.5rem; }
+  .app-login-hero-title {
+    font-size: 1.55rem; font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 .45rem;
+  }
+  .app-login-hero-desc {
+    font-size: .875rem; color: #a1a1aa;
+    margin: 0 0 2rem;
+  }
+
+  .app-login-feats {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 1.15rem;
+  }
+  .app-login-feats li {
+    display: flex; align-items: flex-start; gap: .8rem;
+  }
+  .app-login-feats .feat-icon {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 9px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    color: #93c5fd; font-size: .8rem;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .app-login-feats li:hover .feat-icon {
+    background: rgba(37, 99, 235, .22);
+    border-color: rgba(147, 197, 253, .4);
+  }
+  .app-login-feats .feat-text { display: flex; flex-direction: column; gap: .18rem; }
+  .app-login-feats strong {
+    font-size: .85rem; font-weight: 600; color: #f4f4f5;
+    line-height: 1.3;
+  }
+  .app-login-feats em {
+    font-style: normal;
+    font-size: .775rem; color: #8b8b93;
+    line-height: 1.45;
+  }
+
+  .app-login-status {
+    margin-top: auto; align-self: flex-start;
+    display: inline-flex; align-items: center; gap: .5rem;
+    margin-top: 2.25rem;
+    padding: .42rem .8rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    font-size: .75rem; color: #d4d4d8;
+  }
+  .app-login-status .status-dot {
+    position: relative;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    flex-shrink: 0;
+  }
+  .app-login-status .status-dot::after {
+    content: "";
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(52, 211, 153, .55);
+    animation: app-login-pulse 2.2s ease-out infinite;
+  }
+  .app-login-status .status-ver {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #71717a; padding-left: .5rem;
+    border-left: 1px solid rgba(255,255,255,.12);
+  }
+
+  /* ---- 右：表单区 ---- */
+  .app-login-panel {
+    display: flex; align-items: center; justify-content: center;
+    padding: 2.5rem 2.4rem;
+    background: #fff;
+  }
+  .app-login-panel-inner { width: 100%; max-width: 336px; }
+
+  .app-login-mobile-brand { display: none; }
+
+  .app-login-head { margin-bottom: 1.6rem; }
+  .app-login-head h2 {
+    font-size: 1.3rem; font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #18181b; margin: 0 0 .4rem;
+  }
+  .app-login-head p {
+    font-size: .84rem; color: #71717a; margin: 0;
+  }
+
+  .app-login-panel .alert {
+    font-size: .82rem;
+    padding: .62rem .8rem;
+    margin-bottom: .95rem;
+    animation: app-login-rise .35s ease both;
+  }
+
+  .app-login-form { margin: 0; }
+
+  .app-field { margin-bottom: 1.15rem; }
+  .app-login-form .app-field:last-of-type { margin-bottom: 0; }
+  .app-field-label {
+    display: block;
+    font-size: .79rem; font-weight: 600;
+    color: #3f3f46;
+    margin-bottom: .42rem;
+  }
+  .app-field-box { position: relative; display: flex; align-items: center; }
+  .app-field-icon {
+    position: absolute; left: .9rem;
+    font-size: .82rem; color: #a1a1aa;
+    pointer-events: none;
+    transition: color .18s ease, transform .18s ease;
+  }
+  .app-field-input {
+    width: 100%; height: 2.85rem;
+    padding: 0 2.9rem 0 2.45rem;
+    font-size: .89rem; color: #18181b;
+    background: #fafafa;
+    border: 1px solid #d9dce1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .app-field-input::placeholder { color: #a8a8b0; }
+  .app-field-input:hover:not(:focus):not(:disabled) { border-color: #c2c7cf; }
+  .app-field-input:focus {
+    background: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .13);
+  }
+  .app-field-input:disabled { background: #f4f5f7; color: #9ca3af; cursor: not-allowed; }
+  .app-field-box:focus-within .app-field-icon { color: #2563eb; transform: scale(1.08); }
+
+  .app-field-eye {
+    position: absolute; right: .42rem; top: 50%;
+    transform: translateY(-50%);
+    width: 2rem; height: 2rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 0; border-radius: 7px;
+    color: #a1a1aa; font-size: .85rem;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .app-field-eye:hover { background: #f0f1f4; color: #3f3f46; }
+  .app-field-eye:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, .25); }
+  .app-field-eye.is-on { color: #2563eb; }
+
+  /* 密码框与登录按钮的间距（原布局塌陷后贴在一起） */
+  .app-login-submit {
+    position: relative;
+    width: 100%; height: 2.9rem;
+    margin-top: 1.55rem;
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font-size: .9rem; font-weight: 600;
+    color: #fff;
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .16s ease, box-shadow .16s ease, transform .16s ease;
+  }
+  .app-login-submit:hover:not(:disabled) {
+    background: #1d4ed8; border-color: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -8px rgba(37, 99, 235, .7);
+  }
+  .app-login-submit:active:not(:disabled) {
+    transform: translateY(0) scale(.994);
+    box-shadow: none;
+  }
+  .app-login-submit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .3);
+  }
+  .app-login-submit:disabled { opacity: .6; cursor: not-allowed; }
+  .app-login-submit .submit-label,
+  .app-login-submit .submit-loading {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  }
+  .app-login-submit .submit-loading { display: none; }
+  .app-login-submit.is-loading {
+    background: #1d4ed8; border-color: #1d4ed8;
+    transform: none; box-shadow: none;
+    cursor: progress;
+  }
+  .app-login-submit.is-loading .submit-label { display: none; }
+  .app-login-submit.is-loading .submit-loading { display: inline-flex; }
+  .app-login-submit.is-loading .app-spinner { border-color: rgba(255,255,255,.35); border-top-color: #fff; }
+
+  .app-login-form.is-submitting .app-field-input { opacity: .72; }
+
+  .app-login-note {
+    display: flex; align-items: flex-start; justify-content: center; gap: .4rem;
+    margin: 1.5rem 0 0;
+    font-size: .765rem; line-height: 1.6;
+    color: #a1a1aa;
+    text-align: center;
+  }
+  .app-login-note i { margin-top: .15em; flex-shrink: 0; }
+
+  /* ---- 入场与动效 ---- */
+  .app-login-panel-inner > * { animation: app-login-rise .5s cubic-bezier(.22,1,.36,1) both; }
+  .app-login-panel-inner > *:nth-child(1) { animation-delay: .08s; }
+  .app-login-panel-inner > *:nth-child(2) { animation-delay: .14s; }
+  .app-login-panel-inner > *:nth-child(3) { animation-delay: .2s; }
+  .app-login-panel-inner > *:nth-child(4) { animation-delay: .26s; }
+
+  @keyframes app-login-in {
+    from { opacity: 0; transform: translateY(14px) scale(.985); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes app-login-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes app-login-shake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-7px); }
+    32% { transform: translateX(6px); }
+    48% { transform: translateX(-4px); }
+    64% { transform: translateX(3px); }
+    80% { transform: translateX(-2px); }
+  }
+  @keyframes app-login-grid-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(44px, 44px, 0); }
+  }
+  @keyframes app-login-float-a {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50%      { transform: translate3d(26px, 30px, 0) scale(1.08); }
+  }
+  @keyframes app-login-float-b {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50%      { transform: translate3d(-24px, -26px, 0) scale(1.1); }
+  }
+  @keyframes app-login-pulse {
+    0%   { transform: scale(.7); opacity: .9; }
+    70%  { transform: scale(2.1); opacity: 0; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+
+  @media (max-width: 779px) {
+    body.app-login { padding: 1rem; }
+    .app-login-shell {
+      grid-template-columns: 1fr;
+      max-width: 404px;
+      min-height: 0;
+      border-radius: 18px;
+    }
+    .app-login-hero { display: none; }
+    .app-login-panel { padding: 2rem 1.5rem 2.1rem; }
+    .app-login-panel-inner { max-width: none; }
+    .app-login-mobile-brand {
+      display: flex; align-items: center; gap: .55rem;
+      margin-bottom: 1.6rem;
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: -0.02em; color: #18181b;
+    }
+    .app-login-mobile-logo {
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9px;
+      background: #18181b; color: #fff; font-size: .82rem;
+    }
+  }
 
   /* ============ Bootstrap 兼容工具类（视图/JS 在用，语义按 Bootstrap） ============ */
   .w-100 { width: 100%; }
@@ -516,4 +845,14 @@
     .app-spinner { animation-duration: 1.2s; }
     .progress-bar-animated { animation: none; }
     .app-switch-track, .app-switch-track::after { transition: none; }
+    .app-login-shell,
+    .app-login-panel-inner > *,
+    .app-login-panel.is-shake,
+    .app-login-grid,
+    .app-login-glow,
+    .app-login-status .status-dot::after {
+      animation: none !important;
+    }
+    .app-login-submit { transition: background-color .16s ease; }
+    .app-login-submit:hover:not(:disabled) { transform: none; }
   }
