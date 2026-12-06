@@ -119,7 +119,7 @@ Footer（版权左 / GitHub 版本胶囊右）
 2. **去 AI 味守则**：不用渐变横幅/玻璃拟态/发光球体/紫色渐变文字；hover 用底色/边框变化而非位移跳动；重色用黑而非彩色。
    *唯一例外*：后台登录页品牌区的氛围层（44px 网格 + 两层低透明柔光 + 脉动状态点），用于登录这类单页承载「产品感」，透明度 ≤ .42、周期 ≥ 19s，且 `prefers-reduced-motion` 下全部停止。
 3. **无障碍（WCAG 2.1 AA）**：全局 `:focus-visible` 3px 蓝环；纯图标按钮带 `aria-label`；动态提示 `role="status" aria-live="polite"`；外链 `rel="noopener"`；装饰图标 `aria-hidden`。
-4. **缓存**：静态资源 `?v=APP_VERSION`，改 CSS/JS/图标必须 bump 版本（当前 3.2.4.0）。
+4. **缓存**：静态资源 `?v=APP_VERSION`，改 CSS/JS/图标必须 bump 版本（当前 3.2.4.1）。
 5. **JS 健壮性**：定时器 clearTimeout 防堆叠；视口监听挂 `window`；XSS 统一转义。
 
 ---
