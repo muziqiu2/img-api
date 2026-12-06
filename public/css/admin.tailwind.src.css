@@ -716,6 +716,7 @@
     background: #1d4ed8; border-color: #1d4ed8;
     transform: none; box-shadow: none;
     cursor: progress;
+    pointer-events: none;
   }
   .app-login-submit.is-loading .submit-label { display: none; }
   .app-login-submit.is-loading .submit-loading { display: inline-flex; }

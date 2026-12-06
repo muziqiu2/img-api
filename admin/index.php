@@ -222,12 +222,17 @@ $disabled = isAccountLocked();
         setTimeout(function () { panel.classList.remove('is-shake'); }, 700);
     }
 
-    /* 提交态：锁定按钮并显示加载动画 */
+    /* 提交态：只切换视觉状态，绝不能 disabled 按钮
+       按钮带 name="login"，一旦 disabled 就不会随表单提交，
+       后端 isset($_POST['login']) 为假 → 登录逻辑整段跳过 → 停在登录页 */
     if (form && submit) {
-        form.addEventListener('submit', function () {
-            if (submit.disabled) { return; }
+        form.addEventListener('submit', function (e) {
+            if (form.getAttribute('data-submitting') === '1') {
+                e.preventDefault();
+                return;
+            }
+            form.setAttribute('data-submitting', '1');
             submit.classList.add('is-loading');
-            submit.disabled = true;
             form.classList.add('is-submitting');
         });
     }
